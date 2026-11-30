@@ -38,14 +38,18 @@ jobs:
           mkdir -p reports
           pytest -o addopts= -v --tb=short -ra \
             --junitxml=reports/pytest.xml \
+            --html=reports/pytest.html --self-contained-html \
             --cov=app --cov=mcp_server \
             --cov-report=term-missing \
             --cov-report=xml:reports/coverage.xml \
+            --cov-report=html:reports/htmlcov \
             --cov-fail-under=70
 
       - name: Resumo do pytest
         if: always()
-        run: python scripts/resumo_pytest_ci.py reports/pytest.xml
+        run: |
+          python scripts/resumo_pytest_ci.py reports/pytest.xml
+          printf '\nRelatório visual no artifact **pytest-report**: `pytest.html` (cada teste) e `htmlcov/index.html` (cobertura por arquivo).\n' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publicar relatório
         if: always()
