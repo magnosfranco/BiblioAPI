@@ -1,4 +1,4 @@
-# CI v3 — BiblioAPI (RM7). Mede app e mcp_server. O teste de injection entra no pytest.
+# CI v3 — BiblioAPI (RM7). Mede app e mcp_server. O relatório do pytest fica no resumo da execução.
 name: CI
 
 on:
@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   test:
@@ -15,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -32,8 +33,27 @@ jobs:
       - name: Ruff
         run: ruff check .
 
-      - name: Pytest (CI v3 — BDD + cov app e mcp_server ≥70%)
-        run: pytest -q --cov=app --cov=mcp_server --cov-fail-under=70
+      - name: Pytest (CI v3 — nomes, JUnit e cov ≥70%)
+        run: |
+          mkdir -p reports
+          pytest -o addopts= -v --tb=short -ra \
+            --junitxml=reports/pytest.xml \
+            --cov=app --cov=mcp_server \
+            --cov-report=term-missing \
+            --cov-report=xml:reports/coverage.xml \
+            --cov-fail-under=70
+
+      - name: Resumo do pytest
+        if: always()
+        run: python scripts/resumo_pytest_ci.py reports/pytest.xml
+
+      - name: Publicar relatório
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: pytest-report
+          path: reports/
+          if-no-files-found: warn
 
       - name: Dependency audit
         run: pip-audit -r requirements.txt
@@ -43,11 +63,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
