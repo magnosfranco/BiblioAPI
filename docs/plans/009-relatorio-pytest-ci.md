@@ -26,7 +26,7 @@ O passo do pytest deixa de ser só uma linha de pontos. A execução lista cada 
 
 - `pytest` no CI com `-v`, `--tb=short` e `--junitxml`, sem o `-q` do `pytest.ini`.
 - `scripts/resumo_pytest_ci.py` grava o resumo em `GITHUB_STEP_SUMMARY`.
-- Artifact `pytest-report` com o XML.
+- Artifact `pytest-report` com o XML, `pytest.html` e `htmlcov/index.html`.
 - `actions/checkout@v6`, `actions/setup-python@v6`, `actions/upload-artifact@v6` e `gitleaks/gitleaks-action@v3`.
 
 ### Não inclui
@@ -38,6 +38,6 @@ O passo do pytest deixa de ser só uma linha de pontos. A execução lista cada 
 ## 3. Critérios de aceite
 
 - [x] O log do CI nomeia os testes e o resumo da execução lista passou, falhou e pulou.
-- [x] O XML do pytest fica como artifact.
+- [x] O XML do pytest fica como artifact, junto com o HTML de cada teste e o HTML da cobertura.
 - [x] Nenhuma action do workflow declara Node 20.
 - [ ] PR com RM7 no assunto e comentário do spec-reviewer.
