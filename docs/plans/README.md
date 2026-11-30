@@ -10,6 +10,7 @@
 | `006-threat-model-injection.md` | Threat model e injection | Spec + Plano | Aula 4, issue #23 |
 | `007-fechamento-sem-tag.md` | CI v3, relatório e slides | Spec + Plano | Issue #25, sem a tag |
 | `008-a2a-e-rm8.md` | Handoff e tabela do RM8 | Spec + Plano | Issue #27, sem SPEC nova |
+| `009-relatorio-pytest-ci.md` | Relatório do pytest no CI | Spec + Plano | Issue #29, Node 24 nas actions |
 
 ## Decisão de ordem (Magno da Silva Franco · 2026-11-22)
 
