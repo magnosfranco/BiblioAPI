@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | :--- | :--- |
-| Data | 2026-11-24 |
+| Data | 2026-11-30 |
 | Revisor | `spec-reviewer` (`.cursor/agents/spec-reviewer.md`) |
 | Regra dos próximos PRs | `.cursor/rules/revisao-pr-rm8.mdc` (PR #20, `e4304aa`) |
 | Estado | Em evolução. A amostra mínima já tem resposta. Cada PR novo soma um fio. |
@@ -20,5 +20,7 @@ O agente publica um comentário no PR e para. Magno responde cada comentário. B
 | [#22](https://github.com/magnosfranco/BiblioAPI/pull/22) provas desta fase | LGTM | [comentário](https://github.com/magnosfranco/BiblioAPI/pull/22#issuecomment-7117749154) | «de acordo», merge `95967de` |
 | [#24](https://github.com/magnosfranco/BiblioAPI/pull/24) threat model | LGTM | [comentário](https://github.com/magnosfranco/BiblioAPI/pull/24#issuecomment-7146868305) | «Aprovado!», merge `1bc18b8` |
 | [#26](https://github.com/magnosfranco/BiblioAPI/pull/26) CI v3 e relatório | LGTM | [comentário](https://github.com/magnosfranco/BiblioAPI/pull/26#issuecomment-7147059069) | «De acordo», merge `ed0d28b` |
+| [#30](https://github.com/magnosfranco/BiblioAPI/pull/30) relatório do pytest | LGTM | [comentário](https://github.com/magnosfranco/BiblioAPI/pull/30#issuecomment-7294894723) | «approved», merge `657110e` |
+| [#31](https://github.com/magnosfranco/BiblioAPI/pull/31) HTML do pytest | LGTM | [comentário](https://github.com/magnosfranco/BiblioAPI/pull/31#issuecomment-7295044075) | «approved!», merge `df1d450` |
 
-A sugestão do #17 (modelo `qwen2.5:7b` e timeout de 2 s) foi tratada no PR #19. O #17 não reabre. O #22 também teve resposta. A amostra não fecha o requisito: o próximo PR entra na tabela.
+A sugestão do #17 (modelo `qwen2.5:7b` e timeout de 2 s) foi tratada no PR #19. O #17 não reabre. O #22 também teve resposta. O PR #28 foi mergeado e o fio ainda não tem a segunda mensagem. A amostra não fecha o requisito: o próximo PR entra na tabela.

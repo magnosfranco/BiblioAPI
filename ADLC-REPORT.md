@@ -2,7 +2,7 @@
 
 Relatório por fase. A tag `entrega-final` ainda não existe. Os SHAs abaixo são os merges já na `main`.
 
-Ferramenta de código em todas as fases: Cursor, com `AGENTS.md`, rules, hooks e subagentes no repositório. CI: GitHub Actions, Python 3.11, ruff, pytest, pip-audit e gitleaks.
+Ferramenta de código em todas as fases: Cursor, com `AGENTS.md`, rules, hooks e subagentes no repositório. CI: GitHub Actions, Python 3.11, ruff, pytest, pip-audit e gitleaks. Desde o PR #31 (`df1d450`) o job publica o artifact `pytest-report`, com `pytest.html` e `htmlcov/index.html`. A execução da main é a [run 46536190628](https://github.com/magnosfranco/BiblioAPI/actions/runs/46536190628): 95 testes, cobertura 87,54%. O GitHub não desenha o HTML na página.
 
 ## Fase 0 — setup
 
@@ -72,7 +72,7 @@ A linha de base é `llama3.1:8b`, timeout 15 s, `format=json`, temperatura 0. O 
 ## O que esta fase não fecha
 
 - A tag `entrega-final` espera a data da Aula 5.
-- O RM8 continua em evolução: cada PR novo tem comentário e resposta.
+- O RM8 continua em evolução. Os PRs #30 e #31 têm a segunda mensagem. O fio do PR #28 ainda não.
 - Com id válido, `motivo` ainda repete texto do modelo, cortado em 200 caracteres. Não executa ação. Está em `docs/threat-model.md`.
 - O bônus P1 tem contrato em `docs/a2a-handoff.md`. O P2 espera uma sessão real numa segunda ferramenta. P3 e P4 não começaram.
 
