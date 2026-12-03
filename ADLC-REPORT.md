@@ -1,6 +1,6 @@
 # ADLC-REPORT — BiblioAPI
 
-Relatório por fase. A tag `entrega-final` ainda não existe. Os SHAs abaixo são os merges já na `main`.
+Relatório por fase. Aula 5: 07/12/2026. Prazo de publicação: 04/12/2026 às 22h (America/Sao_Paulo). A tag `entrega-final` marca o merge deste fechamento. A base imediatamente anterior é `7ba78f4` (PR #34), com CI verde na [run 47004779259](https://github.com/magnosfranco/BiblioAPI/actions/runs/47004779259). Commit posterior à tag não entra na avaliação. Os SHAs das fases são os merges já na `main`.
 
 Ferramenta de código em todas as fases: Cursor, com `AGENTS.md`, rules, hooks e subagentes no repositório. CI: GitHub Actions, Python 3.11, ruff, pytest, pip-audit e gitleaks. Desde o PR #31 (`df1d450`) o job publica o artifact `pytest-report`, com `pytest.html` e `htmlcov/index.html`. A execução da main é a [run 46536190628](https://github.com/magnosfranco/BiblioAPI/actions/runs/46536190628): 95 testes, cobertura 87,54%. O GitHub não desenha o HTML na página.
 
@@ -82,7 +82,7 @@ A linha de base é `llama3.1:8b`, timeout 15 s, `format=json`, temperatura 0. O 
 
 ## O que esta fase não fecha
 
-- A tag `entrega-final` espera a data da Aula 5.
+- A tag `entrega-final` sai no merge deste fechamento, ainda em 04/12/2026, antes das 22h. A aula é em 07/12/2026.
 - O RM8 continua em evolução a cada PR novo. O fio do PR #28 tem a segunda mensagem (`approved!!`, 2026-12-02). Os PRs #30 e #31 também.
 - Com id válido, `motivo` ainda repete texto do modelo, cortado em 200 caracteres. Não executa ação. Está em `docs/threat-model.md`.
 - O bônus P1 tem contrato em `docs/a2a-handoff.md`. O P2 espera uma sessão real numa segunda ferramenta. P3 e P4 não começaram.
