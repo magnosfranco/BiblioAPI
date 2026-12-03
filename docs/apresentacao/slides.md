@@ -1,6 +1,6 @@
 # Slides — BiblioAPI
 
-Narrativa versionada da fala. O deck clicável fica em `INTERNO/apresentacao_trabalho.html` e não entra no Git. As provas com SHA ficam em `INTERNO/apresentacao_evidencias.html`. A tag `entrega-final` ainda não existe. Main: `df1d450` (PR #31, 2026-11-30).
+Narrativa versionada da fala. O deck clicável fica em `INTERNO/apresentacao_trabalho.html` e não entra no Git. As provas com SHA ficam em `INTERNO/apresentacao_evidencias.html`. Aula 5: 07/12/2026. Prazo de publicação: 04/12/2026 às 22h. A tag `entrega-final` marca o merge deste fechamento. Base anterior: `7ba78f4` (PR #34).
 
 ## Capa
 
@@ -92,7 +92,7 @@ Estágio B é o padrão. PR #19. Teste em `tests/test_guardrail.py`.
 
 ## RM7 — CI
 
-Jobs `test` e `gitleaks`. A v3 mede `app` e `mcp_server`, piso 70%, e executa o teste de injection. O relatório visual está na main desde o PR #31. A prova no SHA da tag ainda não existe.
+Jobs `test` e `gitleaks`. A v3 mede `app` e `mcp_server`, piso 70%, e executa o teste de injection. O relatório visual está na main desde o PR #31. A prova da entrega é o CI verde no SHA da tag `entrega-final`. O pai `7ba78f4` já está verde na run `47004779259`.
 
 ## RM8 — revisão
 
@@ -112,7 +112,7 @@ Cadeias com plano: #10, #13, #15, #17, #22, #24, #26, #28 e, no plano 009, os PR
 
 ## RM12 — este relatório
 
-`ADLC-REPORT.md` lista ferramenta e modelo por fase. Esta página é a narrativa versionada. A tag fica para a data da Aula 5.
+`ADLC-REPORT.md` lista ferramenta e modelo por fase. Esta página é a narrativa versionada. Aula 5 em 07/12/2026. A tag `entrega-final` marca o merge deste fechamento, publicado até 04/12/2026 às 22h.
 
 ## Demo
 

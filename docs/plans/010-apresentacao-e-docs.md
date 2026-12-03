@@ -38,5 +38,5 @@ A narrativa versionada passa a explicar ambiente, arquitetura, endpoints, testes
 ## 3. Critérios de aceite
 
 - [x] Os slides citam a main `df1d450` e a run `46536190628`.
-- [x] A tabela do RM8 inclui #30 e #31 e registra que o #28 ainda espera resposta.
-- [ ] PR com RM12 no assunto e comentário do spec-reviewer.
+- [x] A tabela do RM8 inclui #30 e #31. A resposta do #28 entrou depois e foi registrada no PR #34.
+- [x] PR com RM12 no assunto e comentário do spec-reviewer: [#34](https://github.com/magnosfranco/BiblioAPI/pull/34).

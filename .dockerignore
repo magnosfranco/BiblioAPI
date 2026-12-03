@@ -1,0 +1,9 @@
+.git
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+data
+__pycache__
+*.pyc
