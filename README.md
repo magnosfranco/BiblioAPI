@@ -5,8 +5,9 @@ API HTTP de biblioteca comunitária (sócios, catálogo, reservas FIFO, emprést
 ## Pré-requisitos
 
 - Docker Desktop + Docker Compose
-- (Host Windows deste grupo) certificado raiz do Norton em `docker/certs/*.crt` **antes** do `docker compose build`
-- Ollama local em `http://127.0.0.1:11434` com o modelo `llama3.1:8b` (recomendação; se o modelo não responder em 15s, a API usa o fallback)
+- Ollama local em `http://127.0.0.1:11434` com o modelo `llama3.1:8b` (só para `POST /recomendacoes`; se o modelo não responder em 15s, a API usa o fallback)
+
+O certificado raiz público do Norton já está em `docker/certs/norton-web-mail-shield-root.crt`. Num ambiente limpo não há etapa extra: os cinco comandos abaixo bastam para build, teste e healthcheck. Ollama não entra nesses cinco comandos.
 
 ## Subir e testar (≤ 5 comandos)
 

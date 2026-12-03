@@ -69,10 +69,21 @@ Ferramenta de código em todas as fases: Cursor, com `AGENTS.md`, rules, hooks e
 
 A linha de base é `llama3.1:8b`, timeout 15 s, `format=json`, temperatura 0. O `qwen3.5:4b` com raciocínio ligado passa de 15 s no caso da Clara, então não substitui o padrão. O CI não chama o Ollama: o golden set (12/12) e o eval da skill usam código determinístico. Detalhe em `docs/evidencias/ollama-escolha-modelo.md`.
 
+## Métricas (RM12)
+
+| Métrica | Valor | Como foi obtido |
+| :--- | :--- | :--- |
+| Custo de API de LLM | US$ 0 | Ollama local. Não há chave paga nem cobrança por token. |
+| Custo da ferramenta de código | Assinatura Cursor já usada no período | Não há fatura por token neste relatório. O valor da assinatura não foi lançado aqui. |
+| % aceito (PRs) | 22/22 mergeados | Em 2026-12-02, `gh pr list`: 22 PRs mergeados e 0 fechados sem merge. |
+| % aceito (diff do agente) | Sem percentual de linhas | O Git não separa hunk humano de hunk do agente. No RM3 a vibe teve 1 retrabalho técnico do agente e 0 correção humana de código; o plano 001 teve 2 ciclos do agente (pytest-bdd e um step) antes do merge. |
+| Drift | `llama3.1:8b` mantido; `qwen3.5:4b` fora | Timeout de 15 s estoura no caso da Clara. Ver a seção Drift. |
+| Tempo / retrabalho | Vibe ~5 min e 1 ciclo; Spec+Plano ~14–16 min e 2 ciclos | `docs/vibe-vs-spec/registro-tempos.md` |
+
 ## O que esta fase não fecha
 
 - A tag `entrega-final` espera a data da Aula 5.
-- O RM8 continua em evolução. Os PRs #30 e #31 têm a segunda mensagem. O fio do PR #28 ainda não.
+- O RM8 continua em evolução a cada PR novo. O fio do PR #28 tem a segunda mensagem (`approved!!`, 2026-12-02). Os PRs #30 e #31 também.
 - Com id válido, `motivo` ainda repete texto do modelo, cortado em 200 caracteres. Não executa ação. Está em `docs/threat-model.md`.
 - O bônus P1 tem contrato em `docs/a2a-handoff.md`. O P2 espera uma sessão real numa segunda ferramenta. P3 e P4 não começaram.
 

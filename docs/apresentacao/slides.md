@@ -32,7 +32,7 @@ Windows e PowerShell no desenvolvimento. A API que o avaliador sobe é o contain
 
 Corpo inválido é 422 do Pydantic, antes da regra. OpenAPI em `/docs`. E-mail de teste só `@biblioteca.example.com`.
 
-`POST /recomendacoes` recebe `socio_id` e `limite` (1 a 10, padrão 3). Candidatos são livros com exemplar que o sócio não tem em aberto. O catálogo vai entre `<catalogo>` e `</catalogo>`. Id inventado, lista vazia ou Ollama indisponível caem no fallback: mais emprestado primeiro, `livro_id` crescente no empate. `motivo` do modelo é cortado em 200 caracteres e não executa ação.
+`POST /recomendacoes` recebe `socio_id` e `limite` (1 a 10, padrão 3). Candidatos são livros com exemplar disponível que o sócio ainda não emprestou, aberto ou já devolvido. O histórico não vai no prompt: a exclusão é feita em código, e o modelo só vê o catálogo entre `<catalogo>` e `</catalogo>`. Id inventado, lista vazia ou Ollama indisponível caem no fallback: mais emprestado primeiro, `livro_id` crescente no empate. `motivo` do modelo é cortado em 200 caracteres e não executa ação.
 
 ## Testes
 
@@ -96,7 +96,7 @@ Jobs `test` e `gitleaks`. A v3 mede `app` e `mcp_server`, piso 70%, e executa o 
 
 ## RM8 — revisão
 
-Comentário `spec-reviewer (RM8)` e resposta de Magno nos PRs #10, #13, #17, #20, #22, #24, #26, #30 («approved») e #31 («approved!»). O PR #28 foi mergeado e o fio ainda não tem a segunda mensagem. O requisito não se encerra. Tabela: `docs/evidencias/revisao-agente-rm8.md`.
+Comentário `spec-reviewer (RM8)` e resposta de Magno nos PRs #10, #13, #17, #20, #22, #24, #26, #28 («approved!!»), #30 («approved») e #31 («approved!»). O requisito não se encerra. Tabela: `docs/evidencias/revisao-agente-rm8.md`.
 
 ## RM9 — ameaças
 
