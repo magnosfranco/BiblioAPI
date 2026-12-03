@@ -13,4 +13,4 @@ Ao abrir um PR com `gh pr create`, antes de dizer que está pronto para merge:
 4. Parar. Magno responde cada comentário. Só então o PR pode ser mergeado por ele.
 5. Bloqueio real vira issue nova. Não reabrir PR já mergeado.
 
-PRs #10, #13 e #17 já têm esse comentário. A resposta humana deles ainda é de Magno.
+A amostra já respondida está em `docs/evidencias/revisao-agente-rm8.md`. Cada PR novo repete o ciclo: comentário do spec-reviewer e segunda mensagem de Magno.

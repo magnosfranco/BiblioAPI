@@ -114,23 +114,6 @@ def _plans_dir() -> Path:
     return REPO_ROOT / "docs" / "plans"
 
 
-def _plan_approved() -> bool:
-    plans = _plans_dir()
-    if not plans.is_dir():
-        return False
-    for plan in plans.glob("*.md"):
-        text = plan.read_text(encoding="utf-8", errors="ignore")
-        if re.search(r"Decisão humana:\s*aceita", text, re.I) and not re.search(
-            r"\|\s*pendente\s*\|", text, re.I
-        ):
-            # Estágio B exige pelo menos um plano aceito e nenhum pendente no arquivo tocado;
-            # simplificação G0: qualquer plano aceito libera — refinado na Etapa 3.
-            if "pendente" in text.lower() and "decisão humana: aceita" not in text.lower():
-                continue
-            return True
-    return False
-
-
 def _has_pending_plans_blocking(path: str | None) -> bool:
     """Estágio B: editar app/ ou mcp_server/ exige plano aprovado sem 'pendente'."""
     if not path:
