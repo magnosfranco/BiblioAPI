@@ -4,7 +4,7 @@ Narrativa versionada da fala. O deck clicável fica em `INTERNO/apresentacao_tra
 
 ## Capa
 
-API de biblioteca. Sócios, livros, reservas FIFO, empréstimos e recomendações. Oito rotas de negócio mais `GET /saude`. Camada única `app/service.py`.
+API de biblioteca. Sócios, livros, reservas FIFO, empréstimos e recomendações. Nove rotas de negócio mais `GET /saude`. Camada única `app/service.py`.
 
 ## Ambiente
 
@@ -22,7 +22,8 @@ Windows e PowerShell no desenvolvimento. A API que o avaliador sobe é o contain
 | :--- | :--- | :--- |
 | `GET /saude` | 200 `{"status":"ok"}` | Healthcheck |
 | `POST /socios` | 201 | RN01. E-mail único. 409 se repetir. 422 se vazio |
-| `POST /livros` | 201 | RN02. Exemplares de 1 a 50. 422 fora disso |
+| `POST /livros` | 201 | RN02 e RN15. Exemplares de 1 a 50. 409 se a obra já existe. 422 fora disso |
+| `PATCH /livros/{id}` | 200 | RN16. Altera só a quantidade. 404, 409 se ficar abaixo do comprometido, 422 fora de 1 a 50 |
 | `GET /livros` | 200 | RN10. Lista com `exemplares_disponiveis` |
 | `POST /reservas` | 201 | RN03, RN04, RN08, RN09. Nasce pronta ou aguardando. 404 ou 409 |
 | `DELETE /reservas/{id}` | 204 | RN05, RN06, RN07. Cancela, compacta e promove |

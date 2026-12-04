@@ -58,6 +58,8 @@ MCP (tools)  ───┘
 | `exemplares` | INTEGER | 1..50 |
 | `criado_em` | TEXT ISO-8601 | default now |
 
+Único `(lower(trim(titulo)), lower(trim(autor)))`.
+
 `exemplares_disponiveis` é **derivado** (não coluna):  
 `exemplares - count(reservas.status='pronta') - count(emprestimos.status='aberto')` por `livro_id`.
 
@@ -98,7 +100,8 @@ Base: `http://localhost:8000` · OpenAPI: `/docs`, `/openapi.json`.
 | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/saude` | Ops | `200 {"status":"ok"}` | — |
 | `POST` | `/socios` | Vibe | `201` | `409` e-mail duplicado; `422` |
-| `POST` | `/livros` | Vibe | `201` | `422` exemplares fora de 1..50 |
+| `POST` | `/livros` | Vibe | `201` | `409` obra já cadastrada; `422` exemplares fora de 1..50 |
+| `PATCH` | `/livros/{id}` | Spec | `200` livro com estoque novo | `404` livro; `409` quantidade abaixo do comprometido; `422` fora de 1..50 |
 | `GET` | `/livros` | Vibe | `200` lista com `exemplares_disponiveis` | — |
 | `POST` | `/reservas` | Vibe | `201` | `404`; `409` reserva ativa duplicada |
 | `DELETE` | `/reservas/{reserva_id}` | Vibe | `200` ou `204` | `404`; efeitos de fila |
@@ -116,6 +119,11 @@ Base: `http://localhost:8000` · OpenAPI: `/docs`, `/openapi.json`.
 **POST `/livros`**
 ```json
 { "titulo": "Dom Casmurro", "autor": "Machado de Assis", "exemplares": 3 }
+```
+
+**PATCH `/livros/{id}`** — só a quantidade. Título e autor permanecem.
+```json
+{ "exemplares": 4 }
 ```
 
 **POST `/reservas`** / **POST `/emprestimos`**
@@ -179,6 +187,8 @@ Resposta de recomendações (exemplo):
 | **RN12** | Devolução → `devolvido` + **a mesma** promoção/compactação síncrona da RN07 (não duplicar lógica). Empréstimo inexistente → `404`; já `devolvido` → `409`. |
 | **RN13** | `/recomendacoes` usa Ollama (`format=json`, timeout curto), cruza histórico, valida IDs. |
 | **RN14** | Falha/timeout Ollama → fallback por popularidade (empréstimos desc, `livro_id` asc); `origem: "fallback_deterministico"`. |
+| **RN15** | Obra única por título + autor, depois de trim, sem diferença de maiúsculas. `POST /livros` repetido responde `409` e não grava. Título igual com autor diferente é outra obra. |
+| **RN16** | `PATCH /livros/{id}` altera só `exemplares` (RN02). Livro inexistente → `404`. Quantidade menor que reservas `pronta` + empréstimos `aberto` daquele id → `409`. |
 
 ## 6. Estados
 

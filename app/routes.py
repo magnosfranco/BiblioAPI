@@ -9,6 +9,7 @@ from app.schemas import (
     EmprestimoCreate,
     EmprestimoOut,
     LivroCreate,
+    LivroExemplaresPatch,
     LivroOut,
     RecomendacaoIn,
     RecomendacaoOut,
@@ -38,7 +39,21 @@ def post_socio(body: SocioCreate) -> SocioOut:
 
 @router.post("/livros", response_model=LivroOut, status_code=201)
 def post_livro(body: LivroCreate) -> LivroOut:
-    data = service.criar_livro(body.titulo, body.autor, body.exemplares)
+    try:
+        data = service.criar_livro(body.titulo, body.autor, body.exemplares)
+    except service.ConflictError as exc:
+        raise HTTPException(status_code=409, detail=exc.message) from exc
+    return LivroOut(**data)
+
+
+@router.patch("/livros/{livro_id}", response_model=LivroOut)
+def patch_livro(livro_id: int, body: LivroExemplaresPatch) -> LivroOut:
+    try:
+        data = service.alterar_exemplares(livro_id, body.exemplares)
+    except service.NotFoundError as exc:
+        raise HTTPException(status_code=404, detail=exc.message) from exc
+    except service.ConflictError as exc:
+        raise HTTPException(status_code=409, detail=exc.message) from exc
     return LivroOut(**data)
 
 

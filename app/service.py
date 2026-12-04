@@ -138,26 +138,93 @@ def obter_socio_por_email(email: str) -> dict[str, Any] | None:
         conn.close()
 
 
+def _carregar_livro(conn: sqlite3.Connection, livro_id: int) -> dict[str, Any]:
+    row = conn.execute(
+        "SELECT id, titulo, autor, exemplares, criado_em FROM livros WHERE id = ?",
+        (livro_id,),
+    ).fetchone()
+    if row is None:
+        raise NotFoundError("livro não encontrado")
+    out = _row_to_dict(row)
+    out["exemplares_disponiveis"] = exemplares_disponiveis(conn, livro_id)
+    return out
+
+
+def _ocupados(conn: sqlite3.Connection, livro_id: int) -> int:
+    row = conn.execute(
+        """
+        SELECT
+            (
+                SELECT COUNT(*) FROM reservas
+                WHERE livro_id = ? AND status = 'pronta'
+            )
+            + (
+                SELECT COUNT(*) FROM emprestimos
+                WHERE livro_id = ? AND status = 'aberto'
+            ) AS n
+        """,
+        (livro_id, livro_id),
+    ).fetchone()
+    return int(row["n"])
+
+
 def criar_livro(titulo: str, autor: str, exemplares: int) -> dict[str, Any]:
-    """RN02: exemplares ∈ [1, 50] (também validado no schema)."""
+    """RN02 e RN15: exemplares ∈ [1, 50]; obra única por título + autor."""
+    if exemplares < 1 or exemplares > 50:
+        raise ValueError("exemplares deve estar entre 1 e 50")
+    titulo = titulo.strip()
+    autor = autor.strip()
+    conn = _get_conn()
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        existente = conn.execute(
+            """
+            SELECT id FROM livros
+            WHERE lower(trim(titulo)) = lower(?)
+              AND lower(trim(autor)) = lower(?)
+            """,
+            (titulo, autor),
+        ).fetchone()
+        if existente is not None:
+            raise ConflictError("obra já cadastrada")
+        cur = conn.execute(
+            "INSERT INTO livros (titulo, autor, exemplares) VALUES (?, ?, ?)",
+            (titulo, autor, exemplares),
+        )
+        conn.commit()
+        return _carregar_livro(conn, int(cur.lastrowid))
+    except sqlite3.IntegrityError as exc:
+        conn.rollback()
+        raise ConflictError("obra já cadastrada") from exc
+    except ConflictError:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def alterar_exemplares(livro_id: int, exemplares: int) -> dict[str, Any]:
+    """RN16: só a quantidade, nunca abaixo do que já está comprometido."""
     if exemplares < 1 or exemplares > 50:
         raise ValueError("exemplares deve estar entre 1 e 50")
     conn = _get_conn()
     try:
         conn.execute("BEGIN IMMEDIATE")
-        cur = conn.execute(
-            "INSERT INTO livros (titulo, autor, exemplares) VALUES (?, ?, ?)",
-            (titulo.strip(), autor.strip(), exemplares),
+        if conn.execute("SELECT id FROM livros WHERE id = ?", (livro_id,)).fetchone() is None:
+            raise NotFoundError("livro não encontrado")
+        if exemplares < _ocupados(conn, livro_id):
+            raise ConflictError(
+                "exemplares abaixo das reservas prontas e dos empréstimos abertos"
+            )
+        conn.execute(
+            "UPDATE livros SET exemplares = ? WHERE id = ?",
+            (exemplares, livro_id),
         )
         conn.commit()
-        livro_id = int(cur.lastrowid)
-        row = conn.execute(
-            "SELECT id, titulo, autor, exemplares, criado_em FROM livros WHERE id = ?",
-            (livro_id,),
-        ).fetchone()
-        out = _row_to_dict(row)
-        out["exemplares_disponiveis"] = exemplares_disponiveis(conn, livro_id)
-        return out
+        return _carregar_livro(conn, livro_id)
+    except (NotFoundError, ConflictError):
+        conn.rollback()
+        raise
     finally:
         conn.close()
 

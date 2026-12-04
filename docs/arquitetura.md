@@ -23,7 +23,8 @@ O contrato completo está no `SPEC.md`. Esta tabela é o mapa da fala.
 | :--- | :--- | :--- |
 | `GET /saude` | 200 `{"status":"ok"}` | — |
 | `POST /socios` | 201 | 409 e-mail repetido. 422 vazio |
-| `POST /livros` | 201 | 422 fora de 1–50 exemplares, ou título e autor vazios |
+| `POST /livros` | 201 | 409 obra já cadastrada. 422 fora de 1–50 exemplares, ou título e autor vazios |
+| `PATCH /livros/{id}` | 200, estoque novo | 404. 409 abaixo do comprometido. 422 fora de 1–50 |
 | `GET /livros` | 200, com `exemplares_disponiveis` calculado | — |
 | `POST /reservas` | 201 `pronta` ou `aguardando` | 404 sócio ou livro. 409 já há reserva ativa do par |
 | `DELETE /reservas/{id}` | 204 | 404. 409 já encerrada |
