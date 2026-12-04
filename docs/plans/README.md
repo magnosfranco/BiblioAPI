@@ -12,6 +12,7 @@
 | `008-a2a-e-rm8.md` | Handoff e tabela do RM8 | Spec + Plano | Issue #27, sem SPEC nova |
 | `009-relatorio-pytest-ci.md` | Relatório do pytest no CI | Spec + Plano | Issue #29, Node 24 nas actions |
 | `010-apresentacao-e-docs.md` | Apresentação e docs da main | Spec + Plano | Issue nova, sem a tag |
+| `011-obra-unica-e-estoque.md` | Obra única e estoque | Spec + Plano | Issue #36, antes da tag |
 
 ## Decisão de ordem (Magno da Silva Franco · 2026-11-22)
 

@@ -13,6 +13,23 @@ Funcionalidade: Catálogo de livros
     Quando cadastrar o livro "Inválido" do autor "X" com 0 exemplares
     Então a resposta deve ter status 422
 
+  Cenário: Rejeitar a mesma obra uma segunda vez
+    Dado que existe livro "Dom Casmurro" de "Machado de Assis" com 2 exemplares
+    Quando cadastrar o livro "  dom casmurro  " do autor "machado de assis" com 4 exemplares
+    Então a resposta deve ter status 409
+    E a listagem continua com um único "Dom Casmurro"
+
+  Cenário: Alterar a quantidade de uma obra existente
+    Dado que existe livro "Vidas Secas" de "Graciliano Ramos" com 2 exemplares
+    Quando alterar o livro para 4 exemplares
+    Então a resposta deve ter status 200
+    E o livro deve ter 4 exemplares
+
+  Cenário: Recusar quantidade abaixo do estoque comprometido
+    Dado que o livro tem 2 exemplares e 2 empréstimos abertos
+    Quando alterar o livro para 1 exemplar
+    Então a resposta deve ter status 409
+
   Cenário: Listar livros com exemplares_disponiveis derivados
     Dado que existe livro "Dom Casmurro" com 2 exemplares
     Quando listar os livros

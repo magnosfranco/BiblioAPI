@@ -52,6 +52,9 @@ def init_schema(conn: sqlite3.Connection | None = None) -> None:
                 criado_em TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%f+00:00', 'now'))
             );
 
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_livros_obra_lower
+                ON livros (lower(trim(titulo)), lower(trim(autor)));
+
             CREATE TABLE IF NOT EXISTS reservas (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 socio_id INTEGER NOT NULL REFERENCES socios(id),

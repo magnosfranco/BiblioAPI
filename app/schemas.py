@@ -49,6 +49,10 @@ class LivroCreate(BaseModel):
         return texto
 
 
+class LivroExemplaresPatch(BaseModel):
+    exemplares: int = Field(ge=1, le=50)
+
+
 class LivroOut(BaseModel):
     id: int
     titulo: str

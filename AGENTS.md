@@ -14,7 +14,7 @@
 
 - **Em escopo:** sócios, livros, reservas FIFO, empréstimos/devolução, recomendações (LLM + fallback), health — conforme `SPEC.md`.  
 - **Fora de escopo:** multas, pagamentos, login, múltiplas unidades, renovação automática, categorias de livro, UI obrigatória.  
-- Endpoints de negócio: 8 (+ `GET /saude` operacional).
+- Endpoints de negócio: 9 (+ `GET /saude` operacional).
 
 ## R03 — Arquitetura (camada única)
 

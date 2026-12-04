@@ -22,7 +22,7 @@ Uma biblioteca comunitária precisa de um balcão digital mínimo para cadastrar
 
 ## 3. Objetivos
 
-1. API HTTP com 8 endpoints de negócio + `GET /saude`, SQLite e OpenAPI.  
+1. API HTTP com 9 endpoints de negócio + `GET /saude`, SQLite e OpenAPI.  
 2. Pelo menos uma função com LLM (recomendações) e fallback determinístico.  
 3. Rastreabilidade ADLC: SPEC/BDD/ADRs **antes** do código; PRs; CI; evals; relatório.
 
